@@ -298,7 +298,7 @@
         osc.frequency.setValueAtTime(base, t);
         osc.frequency.exponentialRampToValueAtTime(base * 3, t + .09);
         ganho.gain.setValueAtTime(0, t);
-        ganho.gain.linearRampToValueAtTime(.12, t + .012);
+        ganho.gain.linearRampToValueAtTime(.25, t + .012);
         ganho.gain.exponentialRampToValueAtTime(.001, t + .11);
         osc.connect(ganho).connect(audio.destination);
         osc.start(t); osc.stop(t + .12);
