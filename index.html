@@ -20,18 +20,6 @@
     .media,.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
     .media{z-index:1;display:block;background:#090909;transition:opacity .7s ease}
     .cover{z-index:2;opacity:1;transition:opacity .38s ease;cursor:pointer}
-    .loading-screen{position:absolute;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:rgba(0,0,0,.96);color:#f8f6ff;text-align:center;font-family:system-ui,sans-serif}
-    .loading-screen[hidden]{display:none}
-    .loading-title{font-size:clamp(18px,5vw,24px);font-weight:600;letter-spacing:.18em}
-    .loading-detail{display:none!important}
-    .loading-track{position:relative;width:min(72vw,320px);height:6px;display:block;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.18)}
-    .loading-fill{display:block!important;width:0%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a98bff,#e2d5ff);transition:width .18s ease}
-    .loading-percent{display:block!important;font-variant-numeric:tabular-nums;color:#d5c3ff;font-size:13px;letter-spacing:.06em}
-    .loading-retry{display:inline-flex!important;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 20px;background:transparent;color:#fff;font:inherit;cursor:pointer}
-    .loading-retry[hidden]{display:none!important}
-    .stage:not(.ready) .cover{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-    .stage.ready .cover{display:block!important;visibility:visible!important;opacity:1!important;z-index:3;pointer-events:auto}
-    .stage.ready .loading-screen{display:none}
     .stage.playing .cover{opacity:0;pointer-events:none}
     .stage.finished .media,.stage.finished .cover{opacity:0;pointer-events:none}
     .bio-screen.moderno{--ink:#000;--bone:#f1efe9;--soft:#c9c7c1;--rule:rgba(241,239,233,.24);position:absolute;inset:0;z-index:4;overflow:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;pointer-events:none;color:var(--bone);background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.42) 55%,rgba(0,0,0,.6)),url("https://images.steamusercontent.com/ugc/927044661856450912/51BC2A7123DD5F66F9BD0DFB82504218DD15F085/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false") center/cover no-repeat;transition:opacity .9s ease,visibility .9s}
@@ -107,9 +95,9 @@
     #fumaca{position:fixed;left:0;bottom:0;width:100%;height:100%;pointer-events:none}
     .moderna .bio-wrap{position:relative;z-index:1}
 
-    
+    /* ===== CELULAR (telas de toque pequenas): o computador não usa nada daqui ===== */
     @media (pointer:coarse) and (max-width:860px), (pointer:coarse) and (max-height:520px){
-      
+      /* No mobile, as áreas externas ao vídeo ficam pretas (sem o cinza do fundo desfocado). */
       .stage{background:#000}
       .stage:before{content:"";position:absolute;inset:0;z-index:0;background:#000;filter:none}
       .media,.cover{
@@ -119,59 +107,23 @@
         box-shadow:none!important;
         background:#000!important;
       }
-      
-      .stage:not(.ready) #cover{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-      .stage.ready:not(.playing):not(.finished) #cover{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto;z-index:3;}
-      .stage:not(.playing):not(.finished) .media{
-        z-index:1;
-      }
 
-      
+   
       .bio-screen.moderno{
         background:#000;
-        
+     
         box-shadow:inset 0 0 105px 34px rgba(0,0,0,.82);
       }
-      
-      .bio-screen.moderno:before{content:none}
-      
-      .bio-screen.moderno:after{
-        content:"";
-        position:fixed;
-        inset:0;
-        z-index:1;
-        background-image:url("https://images.steamusercontent.com/ugc/927044661856450912/51BC2A7123DD5F66F9BD0DFB82504218DD15F085/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false");
-        background-position:center center;
-        background-size:auto 100%;
-        background-repeat:no-repeat;
-        opacity:.95;
-        pointer-events:none;
-      }
+      .bio-screen.moderno:before{content:"";position:fixed;inset:-40px;z-index:0;background:url("https://images.steamusercontent.com/ugc/927044661856450912/51BC2A7123DD5F66F9BD0DFB82504218DD15F085/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false") center/cover;filter:blur(22px) brightness(.28);pointer-events:none}
+      .bio-screen.moderno:after{content:"";position:fixed;inset:0;z-index:0;background:url("https://images.steamusercontent.com/ugc/927044661856450912/51BC2A7123DD5F66F9BD0DFB82504218DD15F085/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false") 65% center/200% auto no-repeat;opacity:.95;pointer-events:none}
+      #fumaca{z-index:1}
+      .moderna .bio-wrap{position:relative;z-index:2;padding:0 10px}
 
-      #fumaca{z-index:2}
-      .moderna .bio-wrap{position:relative;z-index:3;padding:0 10px}
-
-      
+     
       .moderna .topbar{min-height:48px;padding:0;font-size:12px;flex-wrap:nowrap}
       .moderna .foot{min-height:44px;font-size:11px}
       .moderna .layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-content:center;align-items:center;gap:8px;padding:12px 0}
-      .moderna .intro-copy{
-        margin-top:12px;
-        font-size:12px;
-        line-height:1.45;
-        color:#fff;
-        -webkit-text-stroke:.7px #000;
-        paint-order:stroke fill;
-        text-shadow:
-          -1px -1px 0 #000,
-           0 -1px 0 #000,
-           1px -1px 0 #000,
-          -1px  0   0 #000,
-           1px  0   0 #000,
-          -1px  1px 0 #000,
-           0  1px 0 #000,
-           1px  1px 0 #000;
-      }
+      .moderna .intro-copy{margin-top:12px;font-size:12px;line-height:1.45;text-shadow:0 1px 6px #000}
       .moderna h1{text-shadow:0 2px 14px #000a}
       .moderna .profile-card{min-width:0;backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%)}
       .moderna .card-body{padding:12px}
@@ -193,58 +145,15 @@
       .moderna .socials{grid-template-columns:repeat(3,1fr)}
       .moderna .facts div{grid-template-columns:64px 1fr}
     }
-
-    
-    @media screen and (max-width:860px){
-      .bio-screen.moderno:before{
-        content:"";
-        position:fixed;
-        inset:-22px;
-        z-index:0;
-        background-image:url("https://images.steamusercontent.com/ugc/927044661856450912/51BC2A7123DD5F66F9BD0DFB82504218DD15F085/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false");
-        background-position:center center;
-        background-size:cover;
-        background-repeat:no-repeat;
-        filter:blur(18px);
-        opacity:.78;
-        transform:scale(1.04);
-        pointer-events:none;
-      }
-      .bio-screen.moderno:after{
-        background-position:55% center !important;
-        background-size:auto 65% !important;
-      }
-    }
-
-    /* Garantia: durante o carregamento, nenhum elemento de imagem/vídeo fica visível. */
-    html body .stage:not(.ready) #cover,
-    html body .stage:not(.ready) #video {
-      display: none !important;
-      visibility: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
-    html body .stage:not(.ready) #loadingScreen {
-      display: flex !important;
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 2147483647 !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-    }
   </style>
 </head>
 <body>
-  <main class="stage ready" id="stage">
-    <video class="media" id="video" src="./lv_0_20261209143716.mp4" poster="https://res.cloudinary.com/kpzvrbyo/image/upload/v1796935633/Screenshot_20261209_144051_Gallery.png" preload="metadata" playsinline webkit-playsinline></video>
+  <main class="stage" id="stage">
+    <video class="media" id="video" poster="https://res.cloudinary.com/kpzvrbyo/image/upload/v1796935633/Screenshot_20261209_144051_Gallery.png" preload="auto" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      <source src="https://res.cloudinary.com/kpzvrbyo/video/upload/v1796935857/lv_0_20261209143716.mp4" type="video/mp4">
+    </video>
     <img class="cover" id="cover" src="https://res.cloudinary.com/kpzvrbyo/image/upload/v1796935633/Screenshot_20261209_144051_Gallery.png" alt="" role="button" tabindex="0" aria-label="Reproduzir vídeo">
-    <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
-      <div class="loading-title" id="loadingTitle">LOADING</div>
-      <div class="loading-detail" id="loadingDetail">Aguarde enquanto o vídeo é baixado por completo. A imagem de reprodução aparecerá quando estiver pronto.</div>
-      <div class="loading-track" role="progressbar" aria-label="Carregamento do vídeo" aria-valuemin="0" aria-valuemax="100"><div class="loading-fill" id="loadingFill"></div></div>
-      <div class="loading-percent" id="loadingPercent">0%</div>
-      <button class="loading-retry" id="loadingRetry" type="button" hidden>Tentar novamente</button>
-    </div>
     <section class="bio-screen moderno" id="bioScreen" aria-hidden="true">
       <canvas id="fumaca" aria-hidden="true"></canvas>
       <div class="moderna">
@@ -298,7 +207,9 @@
       </div>
       </div>
     </section>
-    <audio id="musica" src="./musica_fundo.mp3" loop preload="metadata"></audio>
+    <audio id="musica" loop preload="auto">
+      <source src="musica_para_fundo.mp3" type="audio/mpeg">
+    </audio>
   </main>
   <script>
     const stage = document.getElementById('stage');
@@ -306,48 +217,20 @@
     const bioScreen = document.getElementById('bioScreen');
     document.querySelectorAll('.ano').forEach(el => el.textContent = new Date().getFullYear());
 
-    let videoStarted = false;
-    let videoLoading = false;
-    const cover = document.getElementById('cover');
-    const loadingScreen = document.getElementById('loadingScreen');
-    if (loadingScreen) loadingScreen.hidden = true;
-
-    function startVideo() {
-      if (videoStarted || videoLoading || stage.classList.contains('finished')) return;
-      videoLoading = true;
-      const tentativa = video.play();
-      if (tentativa && typeof tentativa.then === 'function') {
-        tentativa.then(() => {
-          videoStarted = true;
-          videoLoading = false;
-          stage.classList.add('playing');
-        }).catch(() => {
-          videoLoading = false;
-          stage.classList.remove('playing');
-        });
-      } else {
-        videoStarted = true;
-        videoLoading = false;
+    async function startVideo() {
+      try {
+        await video.play();
         stage.classList.add('playing');
-      }
+      } catch {  }
     }
 
+    const cover = document.getElementById('cover');
     cover.addEventListener('click', startVideo);
     cover.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         startVideo();
       }
-    });
-    video.addEventListener('playing', () => {
-      videoStarted = true;
-      videoLoading = false;
-      stage.classList.add('playing');
-    });
-    video.addEventListener('error', () => {
-      videoStarted = false;
-      videoLoading = false;
-      stage.classList.remove('playing');
     });
 
     video.addEventListener('ended', () => {
@@ -356,6 +239,7 @@
       stage.classList.add('finished');
     });
 
+   
     const titulo = document.querySelector('.moderna h1 span');
     function ajustarTitulo() {
       if (!titulo.offsetWidth) return;
@@ -370,8 +254,9 @@
 
   </script>
   <script>
+
     (() => {
-      const VOLUME = 0.35; // de 0 a 1
+      const VOLUME = 0.35; 
       const musica = document.getElementById('musica');
       musica.volume = VOLUME;
 
@@ -381,15 +266,18 @@
       musica.addEventListener('pause', rotulo);
       botoesSom.forEach(b => b.addEventListener('click', () => { if (musica.paused) musica.play().catch(() => {}); else musica.pause(); }));
 
+     
       const tocar = () => { if (musica.paused) musica.play().catch(() => {}); };
       const capa = document.getElementById('cover');
       capa.addEventListener('click', tocar);
       capa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') tocar(); });
     })();
 
+    
     (() => {
       const botoes = document.querySelectorAll('.social');
       let atual = null, audio = null;
+
 
       document.addEventListener('click', () => {
         const Contexto = window.AudioContext || window.webkitAudioContext;
@@ -398,6 +286,7 @@
         audio.resume();
       }, true);
 
+      
       function som(botao) {
         if (!audio || audio.state !== 'running') return;
         const posicao = [...botao.parentElement.children].indexOf(botao);
@@ -420,6 +309,7 @@
         if (atual) { atual.classList.add('ativo'); som(atual); }
       }
 
+     
       const seguirDedo = event => {
         const toque = event.touches[0];
         const alvo = document.elementFromPoint(toque.clientX, toque.clientY);
@@ -438,12 +328,14 @@
       });
     })();
 
+  
     (() => {
       const tela = document.getElementById('fumaca'), c = tela.getContext('2d');
       const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
       const FUMACAS = 10, PARTICULAS = 90;
       let L = 0, A = 0, fumacas = [], particulas = [], antes = 0, quadro = 0;
 
+      
       const nuvem = document.createElement('canvas');
       nuvem.width = nuvem.height = 128;
       const n = nuvem.getContext('2d'), g = n.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -495,6 +387,7 @@
       }
 
       medir();
+    
       addEventListener('resize', () => {
         if (innerWidth !== L) medir(); else { A = innerHeight; tela.height = A; }
       }, { passive: true });
