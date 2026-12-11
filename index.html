@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>My bio</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="my bio">
+  <meta property="og:description" content="Meus projetos, ideias e redes.">
+  <meta property="og:image" content="https://res.cloudinary.com/kpzvrbyo/image/upload/v1796942874/WhatsApp_Image_2026-12-10_at_7.46.50_PM.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#000;--purple:#a98bff;--lilac:#d5c3ff;--muted:#aaa3b8;--glass:rgba(255,255,255,.065);--line:rgba(255,255,255,.13)}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);color:#f8f6ff;font-family:"Pixelify Sans",monospace}
+    .stage{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:#090909;isolation:isolate}
+    .media,.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+    .media{z-index:1;display:block;background:#090909;transition:opacity .7s ease}
+    .cover{z-index:2;opacity:1;transition:opacity .38s ease;cursor:pointer}
+    .stage.playing .cover{opacity:0;pointer-events:none}
+    .stage.finished .media,.stage.finished .cover{opacity:0;pointer-events:none}
+    .bio-screen.moderno{--ink:#000;--bone:#f1efe9;--soft:#c9c7c1;--rule:rgba(241,239,233,.24);position:absolute;inset:0;z-index:4;overflow:auto;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;pointer-events:none;color:var(--bone);background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.42) 55%,rgba(0,0,0,.6)),url("https://images.steamusercontent.com/ugc/927044661856450912/51BC2A7123DD5F66F9BD0DFB82504218DD15F085/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false") center/cover no-repeat;transition:opacity .9s ease,visibility .9s}
+    .stage.finished .bio-screen.moderno{opacity:1;visibility:visible;pointer-events:auto}
+    .moderna .bio-wrap{display:flex;flex-direction:column;min-height:100%;max-width:1360px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+    .moderna .topbar,.moderna .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px}
+    .moderna .topbar{min-height:72px;border-bottom:1px solid var(--rule)}
+    .moderna .foot{min-height:64px;border-top:1px solid var(--rule);color:var(--soft)}
+    .moderna .som{min-height:44px;padding:0;border:0;background:none;color:var(--bone);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--rule)}
+    .moderna .som:hover{text-decoration-color:var(--bone)}
+    .moderna .layout{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:clamp(32px,6vw,96px);align-items:end;padding:40px 0}
+    .moderna .intro{min-width:0}
+    .moderna h1{margin:0;font-size:clamp(80px,17vw,240px);line-height:.85;font-weight:700;letter-spacing:0}
+    .moderna h1 span{position:relative;display:inline-block;white-space:nowrap;animation:glitch-shake-m 4s steps(1) infinite}
+    .moderna h1 span:before,.moderna h1 span:after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen}
+    .moderna h1 span:before{color:#00f0ff;animation:glitch-a-m 4s steps(1) infinite}
+    .moderna h1 span:after{color:#ff2bd6;animation:glitch-b-m 4s steps(1) infinite}
+    @keyframes glitch-shake-m{0%,100%{transform:none}8%{transform:translate(-.012em,0) skewX(4deg)}12%{transform:translate(.012em,0)}16%{transform:none}62%{transform:translate(.018em,0) skewX(-6deg)}65%{transform:none}}
+    @keyframes glitch-a-m{0%,100%{opacity:0}6%{opacity:.9;transform:translateX(-.035em);clip-path:inset(8% 0 62% 0)}10%{opacity:.9;transform:translateX(.028em);clip-path:inset(55% 0 12% 0)}14%{opacity:.9;transform:translateX(-.018em);clip-path:inset(30% 0 40% 0)}18%{opacity:0}60%{opacity:.9;transform:translateX(-.045em);clip-path:inset(42% 0 33% 0)}66%{opacity:0}}
+    @keyframes glitch-b-m{0%,100%{opacity:0}6%{opacity:.9;transform:translateX(.035em);clip-path:inset(60% 0 8% 0)}10%{opacity:.9;transform:translateX(-.028em);clip-path:inset(14% 0 58% 0)}14%{opacity:.9;transform:translateX(.022em);clip-path:inset(70% 0 4% 0)}18%{opacity:0}60%{opacity:.9;transform:translateX(.045em);clip-path:inset(12% 0 66% 0)}66%{opacity:0}}
+    .moderna .intro-copy{max-width:26ch;margin:28px 0 0;font-size:clamp(18px,2vw,24px);line-height:1.4;color:var(--bone)}
+    .moderna .profile-card{border:1px solid var(--rule);background:rgba(12,12,14,.34);backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%)}
+    .moderna .card-body{padding:28px 28px 24px}
+    .moderna .profile-name{margin:0;font-size:34px;line-height:1.1;font-weight:600}
+    .moderna .profile-handle{margin:2px 0 0;font-size:16px;color:var(--soft)}
+    .moderna .bio-copy{margin:20px 0 0;font-size:16px;line-height:1.55}
+    .moderna .facts{margin:22px 0 0}
+    .moderna .facts div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.45}
+    .moderna .facts dt{color:var(--soft)}
+    .moderna .facts dd{margin:0}
+    .moderna .social-heading{display:flex;justify-content:space-between;gap:12px;padding:16px 28px 12px;border-top:1px solid var(--rule);font-size:15px}
+    .moderna .social-heading h3{margin:0;font:inherit}
+    .moderna .social-heading span{color:var(--soft)}
+    .moderna .socials{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding-top:1px;background:var(--rule);touch-action:pan-y}
+    .moderna .social{display:flex;align-items:center;gap:12px;min-height:64px;padding:0 20px 0 28px;background:rgba(8,8,10,.72);color:var(--bone);text-decoration:none;font-size:16px;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+    .moderna .social svg{width:20px;height:20px;flex:none;fill:currentColor;transition:transform .2s}
+    .moderna .social.ativo,.moderna .social:focus-visible{background:var(--bone);color:var(--ink)}
+    .moderna .social.ativo svg{transform:scale(1.2)}
+    .moderna :focus-visible{outline:2px solid #00f0ff;outline-offset:-2px}
+    @media(max-width:860px){
+    .moderna .layout{grid-template-columns:minmax(0,1fr);align-content:start;gap:32px;padding:32px 0}
+    .moderna .intro-copy{margin-top:18px}
+    }
+    @media(max-width:400px){
+    .moderna .card-body{padding:22px 18px 20px}
+    .moderna .social-heading{padding-left:18px;padding-right:18px}
+    .moderna .social{padding:0 12px 0 18px;gap:10px;font-size:15px}
+    .moderna .facts div{grid-template-columns:92px 1fr}
+    }
+    @media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+    @media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+    }
+    .moderna{display:contents}
+    .moderna[hidden]{display:none}
+    .moderna .acoes{display:flex;align-items:center;gap:18px}
+    @media(max-width:520px){
+    .moderna .topbar{flex-wrap:wrap;gap:0 12px;padding-top:8px}
+    }
+    .foto{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+    .moderna .quem{display:flex;align-items:center;gap:16px}
+    .moderna .quem .foto{width:136px;height:136px;flex:none;border:1px solid var(--rule)}
+    @media(max-width:400px){
+    .moderna .quem .foto{width:116px;height:116px}
+    }
+    .moderna .intro{align-self:center;text-align:center}
+    .moderna .intro-copy{margin-left:auto;margin-right:auto}
+    @media(min-width:861px){
+    .moderna .layout{align-items:center}
+    }
+    #fumaca{position:fixed;left:0;bottom:0;width:100%;height:100%;pointer-events:none}
+    .moderna .bio-wrap{position:relative;z-index:1}
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <video class="media" id="video" src="https://res.cloudinary.com/kpzvrbyo/video/upload/v1796935857/lv_0_20261209143716.mp4" poster="https://res.cloudinary.com/kpzvrbyo/image/upload/v1796935633/Screenshot_20261209_144051_Gallery.png" preload="metadata" playsinline></video>
+    <img class="cover" id="cover" src="https://res.cloudinary.com/kpzvrbyo/image/upload/v1796935633/Screenshot_20261209_144051_Gallery.png" alt="" role="button" tabindex="0" aria-label="Reproduzir vídeo">
+    <section class="bio-screen moderno" id="bioScreen" aria-hidden="true">
+      <canvas id="fumaca" aria-hidden="true"></canvas>
+      <div class="moderna">
+      <div class="bio-wrap">
+        <header class="topbar">
+          <span>Para os resenhudos</span>
+          <span class="acoes"><button class="som" type="button">Som desligado</button></span>
+        </header>
+        <div class="layout">
+          <div class="intro">
+            <h1><span data-text="LICHT">LICHT</span></h1>
+            <p class="intro-copy">Um pouco sobre mim, meus futuros projetos e onde me encontrar.</p>
+          </div>
+          <article class="profile-card">
+            <div class="card-body">
+              <div class="quem">
+                <img class="foto" src="https://res.cloudinary.com/kpzvrbyo/image/upload/v1796942874/WhatsApp_Image_2026-12-10_at_7.46.50_PM.jpg" alt="Foto de perfil de Ravi">
+                <div>
+                  <h2 class="profile-name">Ravi</h2>
+                  <p class="profile-handle">@portelarv_</p>
+                </div>
+              </div>
+              <p class="bio-copy">Compartilho meus projetos e ideias por aqui. O GitHub ainda tô criando.</p>
+              <dl class="facts">
+                <div><dt>Código</dt><dd>HTML, CSS, JavaScript, Lua e Python</dd></div>
+                <div><dt>Curto</dt><dd>Desenvolvimento, tecnologia,jogos e animes</dd></div>
+              </dl>
+            </div>
+            <div class="social-heading"><h3>Minhas redes, tropa✌✌</h3><span>Segue aê</span></div>
+            <nav class="socials" aria-label="Redes sociais">
+              <a class="social" href="https://github.com/dithix30-wq" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.6 5.22-5.08 5.5.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub</span>
+              </a>
+              <a class="social" href="https://open.spotify.com/user/31jyjxj7wnkoizzzyeyllefj3yiy?si=3dc4c3052e43485a" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4a10.6 10.6 0 1 0 0 21.2 10.6 10.6 0 0 0 0-21.2Zm4.86 15.3a.66.66 0 0 1-.91.22c-2.5-1.53-5.65-1.88-9.35-1.03a.66.66 0 1 1-.3-1.28c4.06-.94 7.54-.53 10.34 1.18.31.19.41.6.22.91Zm1.3-2.9a.82.82 0 0 1-1.13.27c-2.86-1.76-7.22-2.27-10.6-1.24a.82.82 0 1 1-.48-1.57c3.86-1.17 8.66-.6 11.94 1.42.39.24.51.74.27 1.12Zm.11-3.02c-3.42-2.03-9.06-2.22-12.32-1.23a.98.98 0 1 1-.57-1.87c3.75-1.14 9.99-.92 13.93 1.42a.98.98 0 0 1-1.04 1.68Z"/></svg><span>Spotify</span>
+              </a>
+              <a class="social" href="https://discord.com/users/699024293899665528" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.54 1.1a16.5 16.5 0 0 0-5.52 0L8.7 3.7a18 18 0 0 0-4.4 1.4C1.5 9.2.75 13.1 1.12 17a18 18 0 0 0 5.4 2.74l1.16-1.88a11.7 11.7 0 0 1-1.82-.87l.45-.35a12.9 12.9 0 0 0 11.38 0l.46.35a11.7 11.7 0 0 1-1.83.87l1.16 1.88A18 18 0 0 0 22.9 17c.44-4.53-.75-8.38-3.2-11.9ZM8.7 14.7c-1.1 0-2-.98-2-2.18s.88-2.19 2-2.19c1.1 0 2 .98 2 2.19 0 1.2-.88 2.18-2 2.18Zm6.6 0c-1.1 0-2-.98-2-2.18s.88-2.19 2-2.19c1.11 0 2 .98 2 2.19 0 1.2-.88 2.18-2 2.18Z"/></svg><span>Discord</span>
+              </a>
+              <a class="social" href="https://www.instagram.com/portelarv_?evlk=MTd6bW9lMWRkbXQ5MQ==" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.1 2A3.7 3.7 0 0 0 4 7.7v8.6A3.7 3.7 0 0 0 7.7 20h8.6a3.7 3.7 0 0 0 3.7-3.7V7.7A3.7 3.7 0 0 0 16.3 4H7.7Zm4.3 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg><span>Instagram</span>
+              </a>
+              <a class="social" href="https://www.roblox.com/pt/users/3787163432/profile" target="_blank" rel="noreferrer" aria-label="Roblox">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 6h10a5 5 0 0 1 5 5l1 5.500a2.800 2.800 0 0 1-5 2.200L16 16H8l-2 2.700a2.800 2.800 0 0 1-5-2.200L2 11a5 5 0 0 1 5-5Zm0 3v2H5v2h2v2h2v-2h2v-2H9V9Zm8.500 .500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600Zm2.500 3a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600Z"/></svg><span>Roblox</span>
+              </a>
+              <a class="social" href="https://tiktok.com/@koortex" target="_blank" rel="noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h12a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Zm3 5v10l8-5Z"/></svg><span>TikTok</span></a>
+              </nav>
+          </article>
+        </div>
+        <footer class="foot"><span>Só pros amigos</span><span>© <span class="ano"></span> Ravi</span></footer>
+      </div>
+      </div>
+    </section>
+    <audio id="musica" src="musica_para_fundo.mp3" loop preload="metadata"></audio>
+  </main>
+  <script>
+    const stage = document.getElementById('stage');
+    const video = document.getElementById('video');
+    const bioScreen = document.getElementById('bioScreen');
+    document.querySelectorAll('.ano').forEach(el => el.textContent = new Date().getFullYear());
+
+    async function startVideo() {
+      try {
+        await video.play();
+        stage.classList.add('playing');
+      } catch {  }
+    }
+
+    const cover = document.getElementById('cover');
+    cover.addEventListener('click', startVideo);
+    cover.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        startVideo();
+      }
+    });
+
+    video.addEventListener('ended', () => {
+      video.currentTime = 0;
+      bioScreen.setAttribute('aria-hidden', 'false');
+      stage.classList.add('finished');
+    });
+
+    
+    const titulo = document.querySelector('.moderna h1 span');
+    function ajustarTitulo() {
+      if (!titulo.offsetWidth) return;
+      titulo.parentElement.style.fontSize = '100px';
+      const proporcao = titulo.parentElement.parentElement.clientWidth / titulo.offsetWidth;
+      titulo.parentElement.style.fontSize = `${Math.min(100 * proporcao * .98, innerHeight * .4)}px`;
+    }
+    ajustarTitulo();
+    addEventListener('resize', ajustarTitulo, {passive:true});
+    document.fonts.ready.then(ajustarTitulo);
+    document.fonts.addEventListener('loadingdone', ajustarTitulo);
+
+  </script>
+  <script>
+   
+    (() => {
+      const VOLUME = 0.35; // de 0 a 1
+      const musica = document.getElementById('musica');
+      musica.volume = VOLUME;
+
+      const botoesSom = document.querySelectorAll('.som');
+      const rotulo = () => botoesSom.forEach(b => b.textContent = musica.paused ? 'Som desligado' : 'Som ligado');
+      musica.addEventListener('play', rotulo);
+      musica.addEventListener('pause', rotulo);
+      botoesSom.forEach(b => b.addEventListener('click', () => { if (musica.paused) musica.play().catch(() => {}); else musica.pause(); }));
+
+      
+      const tocar = () => { if (musica.paused) musica.play().catch(() => {}); };
+      const capa = document.getElementById('cover');
+      capa.addEventListener('click', tocar);
+      capa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') tocar(); });
+    })();
+
+    
+    (() => {
+      const botoes = document.querySelectorAll('.social');
+      let atual = null, audio = null;
+
+      
+      document.addEventListener('click', () => {
+        const Contexto = window.AudioContext || window.webkitAudioContext;
+        if (!Contexto) return;
+        audio = audio || new Contexto();
+        audio.resume();
+      }, true);
+
+      
+      function som(botao) {
+        if (!audio || audio.state !== 'running') return;
+        const posicao = [...botao.parentElement.children].indexOf(botao);
+        const base = 300 + posicao * 30;
+        const osc = audio.createOscillator(), ganho = audio.createGain(), t = audio.currentTime;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base, t);
+        osc.frequency.exponentialRampToValueAtTime(base * 3, t + .09);
+        ganho.gain.setValueAtTime(0, t);
+        ganho.gain.linearRampToValueAtTime(.12, t + .012);
+        ganho.gain.exponentialRampToValueAtTime(.001, t + .11);
+        osc.connect(ganho).connect(audio.destination);
+        osc.start(t); osc.stop(t + .12);
+      }
+
+      function ativar(botao) {
+        if (botao === atual) return;
+        if (atual) atual.classList.remove('ativo');
+        atual = botao;
+        if (atual) { atual.classList.add('ativo'); som(atual); }
+      }
+
+      
+      const seguirDedo = event => {
+        const toque = event.touches[0];
+        const alvo = document.elementFromPoint(toque.clientX, toque.clientY);
+        ativar(alvo && alvo.closest('.social'));
+      };
+      document.querySelectorAll('.socials').forEach(area => {
+        area.addEventListener('touchstart', seguirDedo, { passive: true });
+        area.addEventListener('touchmove', seguirDedo, { passive: true });
+        area.addEventListener('touchend', () => ativar(null));
+        area.addEventListener('touchcancel', () => ativar(null));
+      });
+
+      botoes.forEach(botao => {
+        botao.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ativar(botao); });
+        botao.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ativar(null); });
+      });
+    })();
+
+   
+    (() => {
+      const tela = document.getElementById('fumaca'), c = tela.getContext('2d');
+      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+      const FUMACAS = 12, PARTICULAS = 90; 
+      let L = 0, A = 0, fumacas = [], particulas = [], antes = 0, quadro = 0;
+
+     
+      const nuvem = document.createElement('canvas');
+      nuvem.width = nuvem.height = 128;
+      const n = nuvem.getContext('2d'), g = n.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(225,222,235,.55)');
+      g.addColorStop(.5, 'rgba(225,222,235,.2)');
+      g.addColorStop(1, 'rgba(225,222,235,0)');
+      n.fillStyle = g; n.fillRect(0, 0, 128, 128);
+
+      const sorte = (a, b) => a + Math.random() * (b - a);
+      const novaFumaca = vida => ({ x: sorte(0, L), vida, dura: sorte(7, 12), tam: sorte(180, 360), lado: sorte(-14, 14), sobe: sorte(25, 55) });
+      const novaParticula = y => ({ x: sorte(0, L), y, tam: Math.round(sorte(2, 4)), sobe: sorte(30, 95), fase: sorte(0, 6.3) });
+
+      function medir() {
+        L = innerWidth; A = innerHeight;
+        tela.width = L; tela.height = A;
+        fumacas = Array.from({ length: FUMACAS }, () => novaFumaca(Math.random()));
+        particulas = Array.from({ length: PARTICULAS }, () => novaParticula(sorte(0, A)));
+      }
+
+      function desenhar(agora) {
+        const dt = Math.min((agora - antes) / 1000, .05) || 0;
+        antes = agora;
+        c.clearRect(0, 0, L, A);
+
+        fumacas.forEach((f, i) => {
+          f.vida += dt / f.dura;
+          if (f.vida >= 1) f = fumacas[i] = novaFumaca(0);
+          const idade = f.vida * f.dura, tam = f.tam * (.7 + f.vida);
+          c.globalAlpha = Math.sin(Math.PI * f.vida) * .4;
+          c.drawImage(nuvem, f.x + f.lado * idade - tam / 2, A + 30 - f.sobe * idade - tam / 2, tam, tam);
+        });
+
+        c.fillStyle = '#f1efe9';
+        particulas.forEach((q, i) => {
+          q.y -= q.sobe * dt;
+          if (q.y < -5) q = particulas[i] = novaParticula(A + 5);
+          c.globalAlpha = Math.min(1, q.y / A) * .8;
+          c.fillRect(Math.round(q.x + Math.sin(agora / 900 + q.fase) * 12), Math.round(q.y), q.tam, q.tam);
+        });
+        c.globalAlpha = 1;
+        quadro = requestAnimationFrame(desenhar);
+      }
+
+      function ligar() {
+        cancelAnimationFrame(quadro);
+        c.clearRect(0, 0, L, A);
+        antes = performance.now();
+        if (stage.classList.contains('finished') && !semMovimento.matches) quadro = requestAnimationFrame(desenhar);
+      }
+
+      medir();
+      
+      addEventListener('resize', () => {
+        if (innerWidth !== L) medir(); else { A = innerHeight; tela.height = A; }
+      }, { passive: true });
+      semMovimento.addEventListener('change', ligar);
+      video.addEventListener('ended', ligar);
+    })();
+  </script>
+</body>
+</html>
